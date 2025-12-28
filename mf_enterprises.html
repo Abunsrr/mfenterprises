@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M F Enterprises - Plastic Scrap Grinding & Trading</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1E40AF;
+            --primary-dark: #1E3A8A;
+            --secondary: #64748B;
+            --success: #059669;
+            --light: #F8FAFC;
+            --dark: #0F172A;
+            --gray: #64748B;
+            --border: #E2E8F0;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            color: var(--dark);
+            background: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: white;
+            flex-direction: column;
+            gap: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 99;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .mobile-menu a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .mobile-menu button {
+            width: 100%;
+            margin-top: 8px;
+            border-radius: 0;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary-outline {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: #1E40AF;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            padding: 14px 32px;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            padding: 80px 20px;
+            background: var(--light);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .about-content p {
+            margin-bottom: 16px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 300px;
+            background: #E0E7FF;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: #1E40AF;
+        }
+
+        /* PRODUCTS SECTION */
+        .products {
+            padding: 80px 20px;
+        }
+
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--gray);
+        }
+
+        .filters {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: #FFEBEE;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card.hidden {
+            display: none;
+        }
+
+        .load-more-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn-load-more {
+            background: var(--primary);
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-load-more:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-load-more.hidden {
+            display: none;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transform: translateY(-4px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: #E0E7FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1E40AF;
+            font-size: 48px;
+        }
+
+        .product-content {
+            padding: 16px;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .product-specs {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .product-price-label {
+            font-size: 12px;
+            color: var(--gray);
+            display: block;
+        }
+
+        .btn-quote {
+            padding: 8px 16px;
+            font-size: 13px;
+            border-radius: 4px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-quote:hover {
+            background: var(--primary-dark);
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            padding: 80px 20px;
+            background: var(--light);
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* QUALITY PROCESS */
+        .quality {
+            padding: 80px 20px;
+        }
+
+        .quality-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .step-card {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .step-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* CONTACT SECTION */
+        .contact {
+            padding: 80px 20px;
+            background: var(--light);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .contact-info-section h2 {
+            font-size: 36px;
+            margin-bottom: 32px;
+            color: var(--dark);
+        }
+
+        .contact-detail {
+            margin-bottom: 24px;
+        }
+
+        .contact-detail h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .contact-detail p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .contact-detail a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-detail a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.1);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 20px 20px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: #BDBDBD;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #424242;
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-links a {
+            color: #BDBDBD;
+            font-size: 18px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-close:hover {
+            color: var(--dark);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .header-container {
+                justify-content: space-between;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .contact-info {
+                display: none;
+            }
+
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card, .product-card, .step-card {
+            animation: slideDown 0.6s ease-out forwards;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">M F <span>ENTERPRISES</span></a>
+            <nav>
+                <a href="#products">Products</a>
+                <a href="#quality">Quality</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="contact-info">
+                <button class="btn btn-primary" onclick="openQuoteModal()">Get Quote</button>
+            </div>
+        </div>
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="#products" onclick="closeMobileMenu()">Products</a>
+            <a href="#quality" onclick="closeMobileMenu()">Quality</a>
+            <a href="#about" onclick="closeMobileMenu()">About</a>
+            <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+            <button class="btn btn-primary" onclick="openQuoteModal(); closeMobileMenu();" style="margin: 8px 16px;">Get Quote</button>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Quality Plastic Scrap<br>PVC • CPVC • UPVC Grinding</h1>
+            <p>Specialists in industrial plastic pipe grinding and scrap trading. Direct from factory with best pricing and consistent quality.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-white" onclick="document.getElementById('products').scrollIntoView()">View Products</button>
+                <button class="btn btn-secondary-outline" style="color: white; border-color: white;" onclick="openQuoteModal()">Request Quote</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>About M F Enterprises</h2>
+                <p>Established as a trusted name in plastic scrap recycling and grinding, M F Enterprises has been serving manufacturers, wholesalers, and recyclers across India with premium quality PVC, CPVC, and UPVC pipe grinding scrap.</p>
+                <p>Our state-of-the-art grinding facility ensures consistent particle size, high purity levels, and quality standards that meet industrial requirements. We pride ourselves on reliability, fair pricing, and on-time delivery.</p>
+                
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Satisfied Customers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50MT</div>
+                        <div class="stat-label">Monthly Capacity</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">ISO</div>
+                        <div class="stat-label">Certified Quality</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">🏭</div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products" id="products">
+        <div class="products-container">
+            <div class="section-header">
+                <h2>Our Product Catalog</h2>
+                <p>15+ Premium Plastic Scrap Products - Fresh Stock Always Available</p>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+                <button class="filter-btn" onclick="filterProducts('pvc')">PVC Scrap</button>
+                <button class="filter-btn" onclick="filterProducts('cpvc')">CPVC Scrap</button>
+                <button class="filter-btn" onclick="filterProducts('upvc')">UPVC Scrap</button>
+                <button class="filter-btn" onclick="filterProducts('other')">Other</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products populated by JavaScript -->
+            </div>
+            <div class="load-more-container">
+                <button class="btn-load-more" id="loadMoreBtn" onclick="loadMoreProducts()">Load More Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose M F Enterprises?</h2>
+                <p>Industry-leading quality, pricing, and service</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Best Market Pricing</h3>
+                    <p>Competitive rates directly from factory. No middlemen, no hidden costs. Get latest market prices daily.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Quality Assured</h3>
+                    <p>ISO certified processes. Consistent particle size, high purity levels, strict quality control on every batch.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Reliable Delivery</h3>
+                    <p>Fast delivery across India. MOQ: 500 kg. Proper packaging, timely shipments, damage-free guarantee.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h3>Direct Support</h3>
+                    <p>Direct communication with factory. Flexible terms, custom requirements, bulk discounts available. WhatsApp support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUALITY & PROCESS SECTION -->
+    <section class="quality" id="quality">
+        <div class="quality-container">
+            <div class="section-header">
+                <h2>Our Quality Process</h2>
+                <p>Strict quality control at every stage of grinding and processing</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Collection & Sorting</h3>
+                    <p>Premium quality scrap collected and sorted by color and type for optimal grinding results.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Grinding</h3>
+                    <p>State-of-the-art grinding machines process material to exact particle sizes (fine, medium, coarse).</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Quality Check</h3>
+                    <p>Rigorous testing for purity, color consistency, moisture content, and particle size distribution.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Packaging</h3>
+                    <p>Secure packaging in gunny bags or bulk bags. Ready for transport with documentation & certificates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info-section">
+                <h2>Get in Touch</h2>
+                
+                <div class="contact-detail">
+                    <h4>📞 Phone</h4>
+                    <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                </div>
+
+                <div class="contact-detail">
+                    <h4>💬 WhatsApp</h4>
+                    <p><a href="https://wa.me/919876543210" target="_blank">+91 98765 43210</a></p>
+                </div>
+
+                <div class="contact-detail">
+                    <h4>📧 Email</h4>
+                    <p><a href="mailto:info@mfenterprises.com">info@mfenterprises.com</a></p>
+                </div>
+
+                <div class="contact-detail">
+                    <h4>📍 Address</h4>
+                    <p>M F Enterprises<br>Narnaud, Haryana, India<br>PIN: 121003</p>
+                </div>
+
+                <div class="contact-buttons">
+                    <button class="btn btn-primary" onclick="openQuoteModal()">Request Quote</button>
+                    <button class="btn btn-secondary-outline" onclick="openCallModal()">Call Now</button>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="handleContactForm(event)">
+                <h3 style="margin-bottom: 24px; color: var(--dark);">Quick Inquiry Form</h3>
+                
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" placeholder="Full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" placeholder="Your company" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" placeholder="+91" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Interested *</label>
+                    <input type="text" placeholder="e.g., PVC Pipe Scrap White" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea placeholder="Tell us your requirements..." rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our History</a></li>
+                        <li><a href="#">Certifications</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#">PVC Scrap</a></li>
+                        <li><a href="#">CPVC Scrap</a></li>
+                        <li><a href="#">UPVC Scrap</a></li>
+                        <li><a href="#">Other Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Quality</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">GST Details</a></li>
+                        <li><a href="#">Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2025 M F Enterprises. All rights reserved.</div>
+                <div class="social-links">
+                    <a href="#">f</a>
+                    <a href="#">in</a>
+                    <a href="#">w</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div class="modal" id="quoteModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeQuoteModal()">×</button>
+            <h2 style="margin-bottom: 32px; text-align: center; color: var(--primary);">Request Quote</h2>
+            <form onsubmit="handleQuoteForm(event)">
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" placeholder="Full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Company *</label>
+                    <input type="text" placeholder="Company name" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" placeholder="+91" required>
+                </div>
+                <div class="form-group">
+                    <label>Product *</label>
+                    <input type="text" placeholder="Which product interested?" required>
+                </div>
+                <div class="form-group">
+                    <label>Quantity (kg) *</label>
+                    <input type="number" placeholder="Minimum 500 kg" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Get Quote</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="callModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCallModal()">×</button>
+            <h2 style="text-align: center; color: var(--primary); margin-bottom: 32px;">Contact Details</h2>
+            <div style="text-align: center;">
+                <h3 style="margin-bottom: 20px;">📞 Call Now</h3>
+                <p style="font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 16px;">+9472359490</p>
+                <p style="color: var(--gray); margin-bottom: 32px;">Available: Mon-Sat, 9 AM - 6 PM IST</p>
+                
+                <h3 style="margin-bottom: 20px;">💬 WhatsApp Direct</h3>
+                <a href="https://wa.me/919876543210" target="_blank" class="btn btn-primary" style="display: inline-block;">Open WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            // PVC PRODUCTS
+            {
+                id: 1,
+                name: "PVC Cable Grinding Scrap",
+                category: "pvc",
+                image: "https://tiimg.tistatic.com/fp/1/007/303/pvc-pipe-grinding-granules-749.jpg",
+                size: "0-20mm",
+                specs: "Fine particle, 98% purity, White color",
+                price: "₹54-55/kg",
+                moq: "500 kg"
+            },
+            {
+                id: 2,
+                name: "PVC Pipe Grinding - Grey",
+                category: "pvc",
+                image: "https://cpimg.tistatic.com/05216665/b/4/PVC-Pipe-Grinding.jpg",
+                size: "0-20mm",
+                specs: "Fine particle, 96% purity, Grey shade",
+                price: "₹48-50/kg",
+                moq: "500 kg"
+            },
+            {
+                id: 3,
+                name: "PVC Pipe Grinding - Mix Color",
+                category: "pvc",
+                image: "https://plastic4trade.com/post-image/mix-pp-puga-pp-grinding-mix-scrap-hyderabad-telangana-india-395.jpg",
+                size: "0-20mm",
+                specs: "Fine particle, 92% purity, Mix colors",
+                price: "₹38-45/kg",
+                moq: "500 kg"
+            },
+            {
+                id: 4,
+                name: "PVC Crushed Scrap 10mm",
+                category: "pvc",
+                image: "https://5.imimg.com/data5/SELLER/Default/2024/10/460988834/CB/TT/UM/145561060/pvc-crushed-scrap-500x500.png",
+                size: "10mm",
+                specs: "Medium coarse, 94% purity, White",
+                price: "₹40-48/kg",
+                moq: "1000 kg"
+            },
+            {
+                id: 5,
+                name: "PVC Garden Pipe Scrap",
+                category: "pvc",
+                image: "https://5.imimg.com/data5/SELLER/Default/2023/4/301344392/QE/AT/BX/72531261/pvc-garden-pipe-scrap.jpg",
+                size: "Mix size",
+                specs: "Soft plastic, 88% purity, Green/Blue mix",
+                price: "₹32-40/kg",
+                moq: "500 kg"
+            },
+            {
+                id: 6,
+                name: "PVC pipe Grinding Scrap -Black",
+                category: "pvc",
+                image: "https://5.imimg.com/data5/SELLER/Default/2022/12/RC/UK/HN/94174132/grey-pvc-pipe-grinding-scrap-500x500.jpg",
+                size: "0-15mm",
+                specs: "Fine particle, 95% purity, Dark color",
+                price: "₹48-56/kg",
+                moq: "500 kg"
+            },
+
+            // CPVC PRODUCTS
+            {
+                id: 7,
+                name: "CPVC Pipe Grinding - Cream",
+                category: "cpvc",
+                image: "https://5.imimg.com/data5/SELLER/Default/2025/3/494222093/RC/WT/VC/11434052/cpvc-grinding-scrap-500x500.jpg",
+                size: "0-20mm",
+                specs: "Fine particle, 99% purity, Cream color",
+                price: "₹52-62/kg",
+                moq: "500 kg"
+            },
+            {
+                id: 8,
+                name: "CPVC Pipe Grinding - Brown",
+                category: "cpvc",
+                image: "https://5.imimg.com/data5/SELLER/Default/2023/2/ME/DA/CG/131423544/off-white-cpvc-pipe-scrap.jpg",
+                size: "0-20mm",
+                specs: "Fine particle, 97% purity, Brown shade",
+                price: "₹48-58/kg",
+                moq: "500 kg"
+            },
+            {
+                id: 9,
+                name: "CPVC Industrial Scrap",
+                category: "cpvc",
+                image:"https://5.imimg.com/data5/CD/WJ/MQ/ANDROID-23511750/product-jpeg.jpg",
+                size: "Mix size",
+                specs: "Coarse particle, 90% purity, Mixed",
+                price: "₹40-50/kg",
+                moq: "1000 kg"
+            },
+
+            // UPVC PRODUCTS
+            {
+                id: 10,
+                name: "UPVC Pipe Grinding - White",
+                category: "upvc",
+                image: "https://5.imimg.com/data5/SELLER/Default/2022/8/JN/YR/ZN/4026114/white-pvc-pipe-grinding-scrap.jpg",
+                size: "0-20mm",
+                specs: "Fine particle, 96% purity, White color",
+                price: "₹48-56/kg",
+                moq: "500 kg"
+            },
+            {
+                id: 11,
+                name: "UPVC Pipe Grinding - Milky",
+                category: "upvc",
+                image: "https://5.imimg.com/data5/SELLER/Default/2025/10/554398177/VA/MR/ZQ/125573802/white-pp-grinding-scrap-500x500.webp",
+                size: "0-20mm",
+                specs: "Fine particle, 94% purity, Milky white",
+                price: "₹45-53/kg",
+                moq: "500 kg"
+            },
+            {
+                id: 12,
+                name: "UPVC Pipe Grinding - Grey",
+                category: "upvc",
+                image:"https://5.imimg.com/data5/ANDROID/Default/2023/7/325556806/IX/QD/NX/21686023/product-jpeg-500x500.jpg",
+                size: "0-20mm",
+                specs: "Fine particle, 95% purity, Grey color",
+                price: "₹42-50/kg",
+                moq: "500 kg"
+            },
+
+            // OTHER PRODUCTS
+            {
+                id: 13,
+                name: "MLP Grinding Scrap",
+                category: "other",
+                image: "https://plastic4trade.com/post-image/mix-mlp-mlp-grinding-mix-scrap-maharashtra-india-487.jpg", 
+                size: "0-15mm",
+                specs: "Multi-layer plastic, 89% purity",
+                price: "₹35-43/kg",
+                moq: "1000 kg"
+            },
+            {
+                id: 14,
+                name: "Reprocessed PVC Granules - White",
+                category: "other",
+                image:"https://5.imimg.com/data5/SELLER/Default/2021/1/KK/BV/WH/19276417/white-pvc-granules-500x500.jpg",
+                size: "Pellets",
+                specs: "Uniform size, 98% purity, White",
+                price: "₹55-65/kg",
+                moq: "500 kg"
+            },
+            {
+                id: 15,
+                name: "Reprocessed PVC Granules - Black",
+                category: "other",
+                image:"https://5.imimg.com/data5/SELLER/Default/2023/6/317379740/OV/XI/GO/57452819/black-reprocessed-pvc-granules.jpg",
+                size: "Pellets",
+                specs: "Uniform size, 97% purity, Black",
+                price: "₹58-68/kg",
+                moq: "500 kg"
+            }
+        ];
+
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('productsGrid');
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card">
+                    <div class="product-image"
+     style="background-image: url('${product.image}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;">
+    ${!product.image ? '📦' : ''}
+</div>
+
+                    <div class="product-content">
+                        <div class="product-category">${product.category.toUpperCase()}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-specs">
+                            <strong>${product.size}</strong><br>
+                            ${product.specs}
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <div class="product-price">${product.price}</div>
+                                <div class="product-price-label">MOQ: ${product.moq}</div>
+                            </div>
+                            <button class="btn-quote" onclick="openQuoteModal()">Quote</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProducts(category);
+        }
+
+        function openQuoteModal() {
+            document.getElementById('quoteModal').classList.add('active');
+        }
+
+        function closeQuoteModal() {
+            document.getElementById('quoteModal').classList.remove('active');
+        }
+
+        function openCallModal() {
+            document.getElementById('callModal').classList.add('active');
+        }
+
+        function closeCallModal() {
+            document.getElementById('callModal').classList.remove('active');
+        }
+
+        function toggleHamburger() {
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('hamburger').classList.remove('active');
+            document.getElementById('mobileMenu').classList.remove('active');
+        }
+
+        document.getElementById('hamburger').addEventListener('click', toggleHamburger);
+
+        function handleQuoteForm(event) {
+            event.preventDefault();
+            alert('Quote request received! We will contact you within 24 hours.');
+            closeQuoteModal();
+        }
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            alert('Thank you for your inquiry! Our team will be in touch soon.');
+        }
+
+        document.getElementById('quoteModal').addEventListener('click', function(e) {
+            if (e.target === this) closeQuoteModal();
+        });
+
+        document.getElementById('callModal').addEventListener('click', function(e) {
+            if (e.target === this) closeCallModal();
+        });
+
+        renderProducts();
+    </script>
+</body>
+</html>
